@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paperwing is a playful paper-plane workshop: tune the folds, throw, and watch it fly. Runs offline in your browser.">
+  <title>Paperwing · Flight Playground</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="demo-ribbon" role="note">
+    <span class="dot"></span>
+    Portfolio demo · a playground built from scratch · designs stay in this browser
+  </div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/favicon.svg" width="36" height="36" alt="">
+        <div><b>Paperwing</b><small>Flight playground</small></div>
+      </div>
+      <nav id="nav" aria-label="Sections"></nav>
+      <div class="sidebar-foot">
+        <div class="saved"><span class="pulse"></span> Hangar saved here</div>
+        <span class="hint">Press <kbd>1</kbd>–<kbd>3</kbd> · <kbd>Space</kbd> to throw · <kbd>T</kbd> theme</span>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="greet"><h1 id="greet-title">Workshop</h1><p id="greet-sub">Tune the plane, then throw.</p></div>
+        <div class="top-actions">
+          <button class="btn primary" id="throw-btn" type="button">Throw</button>
+          <button class="btn ghost icon" id="theme-btn" type="button" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
+        </div>
+      </header>
+      <section id="view" class="view" tabindex="-1"></section>
+    </main>
+  </div>
+  <nav class="tabbar" id="tabbar" aria-label="Mobile navigation"></nav>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
