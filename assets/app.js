@@ -253,13 +253,14 @@
     aim.px = lx - Math.cos(ang) * len; aim.py = ly + Math.sin(ang) * len;
   }
   cv.addEventListener('pointermove', (e) => { if (aim) updateAim(canvasPoint(e)); });
+  const showSky = () => { if (matchMedia('(max-width: 760px)').matches) document.querySelector('.sky-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
   cv.addEventListener('pointerup', () => {
     if (!aim) return; const a = aim; aim = null;
     if (a.pow < 12) { $('#r-grade').textContent = 'pull back further!'; drawSky(); return; }
-    startFlight(a.pow, a.ang * 180 / Math.PI);
+    startFlight(a.pow, a.ang * 180 / Math.PI); showSky();
   });
   cv.addEventListener('pointercancel', () => { aim = null; drawSky(); });
-  $('#throw').addEventListener('click', () => startFlight(state.power, 14));
+  $('#throw').addEventListener('click', () => { startFlight(state.power, 14); showSky(); });
   document.addEventListener('keydown', (e) => {
     if (e.code !== 'Space') return;
     const tag = (e.target.tagName || '').toLowerCase();
