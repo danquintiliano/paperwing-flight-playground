@@ -4,75 +4,70 @@
 
 # Paperwing · Flight Playground
 
-**A playful workshop for designing a paper plane and watching it fly.**
-Tune the folds, pick a preset, throw, and follow the path across a dusk sky. Designs you like can wait in a hangar, in this browser only.
+**Fold a paper plane on a craft desk, then throw it across the sky.**
 
 [**▶ Try the live demo**](https://danquintiliano.github.io/paperwing-flight-playground/) · [Screenshots](#screenshots) · [How AI built it](#how-ai-built-it)
 
-![Category](https://img.shields.io/badge/shelf-Fun_%26_Creative-8b7bff?style=flat-square)
+![Shelf](https://img.shields.io/badge/shelf-Playful-f2a33a?style=flat-square)
 ![Stack](https://img.shields.io/badge/stack-HTML_·_CSS_·_vanilla_JS_·_canvas-3fd0c9?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-3ddc97?style=flat-square)
 ![Data](https://img.shields.io/badge/data-local_only-ffb547?style=flat-square)
 ![License](https://img.shields.io/badge/license-all_rights_reserved-lightgrey?style=flat-square)
 
-<img src="media/demo.gif" width="860" alt="Paperwing demo: choosing a preset and throwing a paper plane">
+<img src="media/demo.gif" width="720" alt="Paperwing demo">
 
 </div>
 
-> **Portfolio demo.** A from-scratch playground, not a port of a private app. Your designs stay in this browser, and the page makes no network calls.
+> **Portfolio demo.** Everything you see is invented sample content. Your changes are saved only in this browser, and the page makes no network calls.
 
-## The problem
+Drag the red handles to reshape the wings and nose, pick a paper-tab preset, and hit the big rubber-stamp THROW! button. Or pull back the slingshot and aim it yourself. Your favorite planes get pinned to a corkboard.
 
-Most little physics toys are either a single fixed plane or a wall of numbers. It is more fun when you can feel how a wider wing, a heavier nose or a crisp fold changes the path, then save a favorite and throw it again.
+## Why
 
-Paperwing is that workshop: a few honest sliders, a sky, and a hangar.
+Most physics toys are a single fixed plane or a wall of numbers. Paperwing makes the folding the fun part: you shape the plane with your hands and feel the difference in the next throw.
 
 ## What it does
 
 | | Feature | Details |
 |---|---|---|
-| ✎ | **Workshop** | Sliders for wingspan, nose weight, dihedral, throw angle, power, fold crispness and wind, plus Dart, Glider, Stunt and Arrow presets |
-| ✈ | **Sky** | A canvas flight with a simple lift-and-drag model, a path trail, and a readout for distance, airtime and style |
-| ⌂ | **Hangar** | Save up to eight designs in this browser, load one back, or remove it |
-| ◐ | **Themes** | A night sky and a late-afternoon sky. Keyboard: `1`–`3` jump, `Space` throws, `T` toggles the theme |
+| ✂ | **Craft desk** | A top-view plane on graph paper. Drag the wingtip to change span and sweep, drag the nose to add weight. Arrow keys work too. |
+| 🏷 | **Paper-tab presets** | Dart, Glider, Stunt and Arrow, each with a different flight personality. |
+| 🎯 | **Two ways to throw** | The THROW! stamp, or drag back on the sky to slingshot-aim. |
+| ☁ | **Follow-cam sky** | Paper clouds, distance flags every 10 m, and confetti past 90 m. |
+| 📌 | **Corkboard hangar** | Pin up to eight designs. Duplicates update their best distance instead of piling up. |
+| 🌇 | **Evening flight** | A dusk version of the whole desk and sky. |
+
+**Keyboard:** `Space` throws · arrow keys move the selected handle
+
+## Its own design
+
+Sunny craft-desk look: warm wood, graph paper, sticker-style sliders, a rubber-stamp button and a handwritten font stack. Deliberately light and toy-like, unlike the rest of the lineup.
+
+Every app in this portfolio gets its own layout, type and interaction for its purpose. None of them share a template.
 
 ## Screenshots
 
-| Workshop (dark) | Workshop (light) |
+| Desktop | Phone |
 |---|---|
-| ![Workshop dark](media/screenshots/workshop-dark.png) | ![Workshop light](media/screenshots/workshop-light.png) |
-| **Sky** | **Hangar** |
-| ![Sky](media/screenshots/sky.png) | ![Hangar](media/screenshots/hangar.png) |
-| **Mobile** | |
-| <img src="media/screenshots/mobile.png" width="260" alt="Mobile"> | |
+| <img src="media/screenshots/desktop.png" alt="Paperwing on desktop" width="560"> | <img src="media/screenshots/mobile.png" alt="Paperwing on a phone" width="220"> |
 
 ## How AI built it
 
-I designed the toy and directed the build; AI did most of the typing.
+I designed and directed this project with an AI agent team:
 
-1. **Spec from play.** I wanted a memorable, finished-feeling playground: visible folds, a throw you can watch, and a hangar that does not need an account.
-2. **Agentic build.** An AI coding agent from my own multi-agent assistant setup implemented it as a dependency-free static page, with a small canvas flight model, while I reviewed every screen.
-3. **Automated QA.** The agent drove a headless Chromium through the workshop, sky and hangar at desktop, tablet and phone widths, checked for console errors and horizontal overflow, and captured the screenshots and GIF above.
-4. **Privacy pass.** An automated scan checked the repo for real names, emails, company or internal terms before publishing. Nothing in the hangar leaves your browser.
-
-## Tech
-
-- Plain HTML, CSS and JavaScript. No framework, no build step, no dependencies.
-- Canvas sky and plane, with a tiny Euler flight model (lift, drag, gravity and wind).
-- `prefers-reduced-motion` support; designs stored in `localStorage`.
-- Hosted on GitHub Pages.
+1. **Brief.** I wrote the concept, the feel I wanted and the rules (own design, invented data, no network calls).
+2. **Build.** A builder agent wrote the static HTML, CSS and vanilla JavaScript, with no frameworks and no dependencies.
+3. **Self-check.** Automated browser runs at desktop, tablet and phone widths checked for console errors, layout overflow and outside requests.
+4. **Real-user QA.** A separate tester agent used it like a first-time visitor and sent back fixes before publishing.
+5. **Privacy pass.** A scan made sure no personal details ended up in the code, text or images.
 
 ## Run it locally
 
 ```bash
-git clone https://github.com/danquintiliano/paperwing-flight-playground.git && cd paperwing-flight-playground
-python3 -m http.server 8000   # open http://localhost:8000
+python3 -m http.server 8000
+# open http://localhost:8000
 ```
-
-## Part of a collection
-
-This project sits on the **Fun & Creative** shelf of my portfolio. See the full collection on my [GitHub profile](https://github.com/danquintiliano).
 
 ## License
 
-© 2026 Daniel Quintiliano. **All rights reserved.** Published for viewing and evaluation only; see [LICENSE](LICENSE).
+All rights reserved. See [LICENSE](LICENSE). Shared to show my work; please don't reuse the code or design without asking.

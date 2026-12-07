@@ -1,43 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-mode="sunny">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Paperwing is a playful paper-plane workshop: tune the folds, throw, and watch it fly. Runs offline in your browser.">
-  <title>Paperwing · Flight Playground</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paperwing · Flight Playground</title>
+<meta name="description" content="Fold a paper plane on a craft desk, pull back the slingshot and watch it fly.">
+<meta name="theme-color" content="#d9b98a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-  <div class="demo-ribbon" role="note">
-    <span class="dot"></span>
-    Portfolio demo · a playground built from scratch · designs stay in this browser
-  </div>
-  <div class="app">
-    <aside class="sidebar">
-      <div class="brand">
-        <img src="assets/favicon.svg" width="36" height="36" alt="">
-        <div><b>Paperwing</b><small>Flight playground</small></div>
-      </div>
-      <nav id="nav" aria-label="Sections"></nav>
-      <div class="sidebar-foot">
-        <div class="saved"><span class="pulse"></span> Hangar saved here</div>
-        <span class="hint">Press <kbd>1</kbd>–<kbd>3</kbd> · <kbd>Space</kbd> to throw · <kbd>T</kbd> theme</span>
-      </div>
-    </aside>
-    <main class="main">
-      <header class="topbar">
-        <div class="greet"><h1 id="greet-title">Workshop</h1><p id="greet-sub">Tune the plane, then throw.</p></div>
-        <div class="top-actions">
-          <button class="btn primary" id="throw-btn" type="button">Throw</button>
-          <button class="btn ghost icon" id="theme-btn" type="button" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
-        </div>
-      </header>
-      <section id="view" class="view" tabindex="-1"></section>
-    </main>
-  </div>
-  <nav class="tabbar" id="tabbar" aria-label="Mobile navigation"></nav>
-  <div id="toasts" aria-live="polite"></div>
-  <script src="assets/app.js"></script>
+<header class="desk-top">
+  <h1 class="logo"><span class="logo-plane" aria-hidden="true">✈</span> Paper<span>wing</span></h1>
+  <p class="tagline">fold it · pull back · let it fly!</p>
+  <button id="mode" class="mode-tape" aria-pressed="false" title="Switch to an evening flight">🌙 evening flight</button>
+</header>
+
+<main class="desk">
+  <section class="sheet-wrap" aria-labelledby="sheet-h">
+    <div class="tape tape-a" aria-hidden="true"></div><div class="tape tape-b" aria-hidden="true"></div>
+    <div class="sheet">
+      <h2 id="sheet-h" class="hand">My plane: <span id="plane-name">The Dart</span></h2>
+      <svg id="plane-svg" viewBox="0 0 320 220" role="img" aria-label="Top view of your paper plane"></svg>
+      <p class="hint hand">drag the <b>red dots</b> to reshape the wings and nose ↑</p>
+    </div>
+    <div class="presets" role="group" aria-label="Fold presets">
+      <button class="tab" data-preset="dart" style="--c:#e85d4a">Dart</button>
+      <button class="tab" data-preset="glider" style="--c:#3a8fd9">Glider</button>
+      <button class="tab" data-preset="stunt" style="--c:#f2b632">Stunt</button>
+      <button class="tab" data-preset="arrow" style="--c:#5bb06b">Arrow</button>
+    </div>
+  </section>
+
+  <section class="stickers" aria-label="Fold settings">
+    <div class="sticker" style="--r:-2deg;--c:#fff4c2">
+      <label for="s-fold">Fold crispness</label>
+      <input id="s-fold" type="range" min="0" max="100" value="80"><output for="s-fold" id="o-fold">80</output>
+      <small>crisp folds = less wobble</small>
+    </div>
+    <div class="sticker" style="--r:1.5deg;--c:#d7f0ff">
+      <label for="s-wind">Breeze</label>
+      <input id="s-wind" type="range" min="-30" max="30" value="8"><output for="s-wind" id="o-wind">8</output>
+      <small>right = tailwind</small>
+    </div>
+    <div class="sticker" style="--r:-1deg;--c:#ffd9e2">
+      <label for="s-power">Arm strength</label>
+      <input id="s-power" type="range" min="20" max="100" value="70"><output for="s-power" id="o-power">70</output>
+      <small>or pull back the slingshot</small>
+    </div>
+    <button id="throw" class="stamp" aria-describedby="throw-help">THROW!</button>
+    <p id="throw-help" class="hand small">…or drag back from the plane in the sky ↓ &nbsp;·&nbsp; key: <kbd>Space</kbd></p>
+  </section>
+
+  <section class="sky-wrap" aria-labelledby="sky-h">
+    <h2 id="sky-h" class="sr-only">Sky</h2>
+    <canvas id="sky" width="1200" height="420" aria-label="Sky. Drag back from the plane to aim and throw." tabindex="0"></canvas>
+    <div class="readout hand" aria-live="polite"><span id="r-dist">— m</span><span id="r-time">— s</span><span id="r-grade">ready when you are</span></div>
+    <div class="sky-actions">
+      <button id="save" class="pin-btn">📌 Pin to the corkboard</button>
+    </div>
+  </section>
+
+  <section class="cork" aria-labelledby="cork-h">
+    <h2 id="cork-h" class="hand cork-title">The corkboard <small id="cork-count">0 / 8</small></h2>
+    <p id="cork-note" class="hand small" aria-live="polite"></p>
+    <ul id="cork-list" class="cork-list"></ul>
+    <p id="cork-empty" class="hand cork-empty">Nothing pinned yet. Throw a good one and pin it here!</p>
+  </section>
+</main>
+<footer class="foot hand">A from-scratch toy. Your pinned planes stay in this browser. Nothing is sent anywhere.</footer>
+<script src="assets/app.js"></script>
 </body>
 </html>
